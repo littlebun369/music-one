@@ -92,6 +92,40 @@ header p{margin:0;color:var(--soft);font-size:13px}
 
 .note{max-width:540px;margin:6px auto 30px;padding:0 16px;text-align:center;font-size:11px;color:var(--soft)}.note span{display:block}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.flip .inner,#scis,.pc,#bowl3{transition:none}}
+
+/* ===== MORANDI CLOUD BACKGROUND ===== */
+
+body {
+  background-color: #f4efe6;
+  background-image:
+    radial-gradient(
+      ellipse at 20% 25%,
+      rgba(223, 227, 211, 0.85),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at 80% 70%,
+      rgba(238, 219, 212, 0.8),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(245, 232, 213, 0.7),
+      transparent 70%
+    );
+
+  background-size:
+    260px 230px,
+    320px 280px,
+    380px 340px;
+
+  background-position:
+    0 0,
+    80px 100px,
+    40px 20px;
+
+  background-repeat: repeat;
+}
 </style>
 </head>
 <body>
