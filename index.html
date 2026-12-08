@@ -231,26 +231,15 @@ header p{margin:0;color:var(--soft);font-size:13px}
     s.connect(f); f.connect(g); g.connect(dest || ctx.destination); s.start(t); s.stop(t + dur + 0.05);
   }
 
-  
-var SND = {
-    snip: function () {
+  var SND = {
+    snip: function () {                                   /* 剪刀：沙沙一下 + 金屬叮 */
       var t = ctx.currentTime;
-
-      /* Two slower, longer scissor cuts */
-      [0, 0.28].forEach(function (d) {
-
-        /* Soft cutting texture */
-        noise(t + d, 0.12, "bandpass", 4200, 2.5, 0.3, 2600);
-
-        /* Metallic click */
-        tone(t + d + 0.04, 5400, 0.20, 0.05, "triangle");
-
-        /* Fine scissors friction */
-        noise(t + d + 0.10, 0.07, "highpass", 6500, 1, 0.18);
-
+      [0, 0.17].forEach(function (d) {
+        noise(t + d, 0.07, "bandpass", 4200, 2.5, 0.3, 2600);
+        tone(t + d + 0.03, 5400, 0.14, 0.05, "triangle");
+        noise(t + d + 0.07, 0.03, "highpass", 6500, 1, 0.18);
       });
     },
-};
 
     stir: function () {                                   /* 銀匙攪杯：叮叮 + 水聲 */
       var t = ctx.currentTime;
