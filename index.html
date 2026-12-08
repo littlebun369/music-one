@@ -29,7 +29,11 @@ header p{margin:0;color:var(--soft);font-size:13px}
 .snd:focus-visible,.card:focus-visible{outline:2px solid #92775d;outline-offset:3px}
 
 /* 1 剪腸粉 */
-#scis{transition:transform .5s ease}
+#scis {
+  transform: scale(0.75);
+  transform-origin: center;
+  transition: transform .5s ease;
+}
 .b1,.b2{transform-origin:0 0}
 .b1{transform:rotate(-9deg)}.b2{transform:rotate(9deg)}
 .snipping .b1{animation:s1 .2s ease-in-out 2}.snipping .b2{animation:s2 .2s ease-in-out 2}
