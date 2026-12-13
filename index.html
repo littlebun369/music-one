@@ -29,14 +29,10 @@ header p{margin:0;color:var(--soft);font-size:13px}
 .snd:focus-visible,.card:focus-visible{outline:2px solid #92775d;outline-offset:3px}
 
 /* 1 剪腸粉 */
-#scis {
-  transform: scale(0.75);
-  transform-origin: center;
-  transition: transform .5s ease;
-}
+#scis{transition:transform .5s ease}
 .b1,.b2{transform-origin:0 0}
 .b1{transform:rotate(-9deg)}.b2{transform:rotate(9deg)}
-.snipping .b1{animation:s1 .35s ease-in-out 3}.snipping .b2{animation:s2 .35s ease-in-out 3}
+.snipping .b1{animation:s1 .2s ease-in-out 2}.snipping .b2{animation:s2 .2s ease-in-out 2}
 @keyframes s1{50%{transform:rotate(1deg)}}@keyframes s2{50%{transform:rotate(-1deg)}}
 .pc{transition:transform .35s ease}
 
@@ -63,12 +59,20 @@ header p{margin:0;color:var(--soft);font-size:13px}
 .flip .inner{position:relative;height:230px;transition:transform .8s;transform-style:preserve-3d}
 .flip.on .inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:24px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.front{background:#fffdf8;border:1px solid #e7ded1;display:grid;place-items:center;text-align:center}
-.ticket{position:relative;width:84%;padding:22px 12px;background:#f1e4d3;border:2px dashed #c9b79f;border-radius:14px;transform:rotate(-3deg)}
-.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;background:#fffdf8;border:1px solid #e7ded1;border-radius:50%}
-.ticket::before{left:-11px}.ticket::after{right:-11px}
-.ticket b{display:block;font-size:18px;letter-spacing:2px;font-weight:normal}.ticket .zh{display:block;color:#8f7762;font-size:13px}
-.ticket small{display:block;margin-top:8px;font-size:11px;color:var(--soft)}
+.front{background:#f5f0e7}
+.tk{display:flex;width:100%;height:100%;background:linear-gradient(135deg,#e9e4ed,#f3e6ea 60%,#f1e8dc);color:#5f5468;text-align:left}
+.tk-main{flex:1;min-width:0;padding:16px 12px 12px 18px;display:flex;flex-direction:column;justify-content:space-between;border-right:2px dashed #b9a9c6}
+.tk-main small{display:block;font-size:9px;letter-spacing:3px;color:#8a7d97}
+.tk-main b{display:block;margin-top:4px;font-size:23px;letter-spacing:3px;white-space:nowrap;font-weight:normal;line-height:1.1;color:#4f4360}
+.tk-main .sh{margin-top:2px;font-size:12px;color:#8f7762}
+.tk-info{display:grid;gap:7px;font-size:10.5px;line-height:1.35}.tk-info i{display:block;margin-bottom:1px;font-style:normal;font-size:8px;letter-spacing:1.5px;color:#8a7d97}
+.tk-info .zh{color:#8f7762;font-size:10px;white-space:nowrap}
+.tk-stub{position:relative;flex:none;width:80px;padding:14px 6px 10px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;font-size:10px}
+.tk-stub::before,.tk-stub::after{content:"";position:absolute;left:-10px;width:18px;height:18px;border-radius:50%;background:#f5f0e7}
+.tk-stub::before{top:-9px}.tk-stub::after{bottom:-9px}
+.tk-stub i{display:block;font-style:normal;font-size:8px;letter-spacing:1.5px;color:#8a7d97}.tk-stub b{display:block;font-size:20px;font-weight:normal;line-height:1.1}
+.tk-bar{width:100%;height:40px;background:repeating-linear-gradient(90deg,#5f5468 0 2px,transparent 2px 4px,#5f5468 4px 5px,transparent 5px 8px)}
+.tk-stub small{font-size:8px;letter-spacing:1px;color:#8a7d97}
 .back{transform:rotateY(180deg);background:linear-gradient(#1c2030,#343a55 62%,#42435f)}
 .beam{position:absolute;top:-10px;width:60px;height:200px;background:linear-gradient(rgba(255,255,255,.1),transparent);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);transform-origin:50% 0;animation:beam 5s ease-in-out infinite alternate}
 .beam.l{left:14%}.beam.r{right:14%;animation-delay:-2.5s}
@@ -90,55 +94,35 @@ header p{margin:0;color:var(--soft);font-size:13px}
 .mw{position:absolute;bottom:62px;left:0;width:100%;text-align:center;font-size:11px;color:#fff;pointer-events:none;animation:mw 1.2s ease-out forwards}
 @keyframes mw{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-20px)}}
 
+
+/* 5、6 跳舞卡 */
+#pair{transform-box:view-box;transform-origin:150px 150px}
+.dancing #pair{animation:sway 1.4s ease-in-out 4}
+@keyframes sway{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg) translateY(2px)}70%{transform:rotate(5deg) translateY(-3px)}}
+.lite circle{animation:tw 2.2s ease-in-out infinite}.lite circle:nth-child(3n){animation-delay:.7s}.lite circle:nth-child(4n){animation-delay:1.3s}
+@keyframes tw{50%{opacity:.3}}
+.dancing #mw{animation:mslide 4s linear 2}
+@keyframes mslide{0%{transform:translateX(70px);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateX(-70px);opacity:0}}
+.lg{transform-box:view-box;transform-origin:147px 128px}
+.dancing .lg.a{animation:lga .5s ease-in-out infinite alternate}.dancing .lg.b{animation:lgb .5s ease-in-out infinite alternate}
+@keyframes lga{from{transform:rotate(-16deg)}to{transform:rotate(14deg) translateY(-3px)}}@keyframes lgb{from{transform:rotate(14deg) translateY(-3px)}to{transform:rotate(-16deg)}}
+.dancing .arm{animation:arm .5s ease-in-out infinite alternate;transform-box:view-box;transform-origin:152px 100px}
+@keyframes arm{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
 .note{max-width:540px;margin:6px auto 30px;padding:0 16px;text-align:center;font-size:11px;color:var(--soft)}.note span{display:block}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.flip .inner,#scis,.pc,#bowl3{transition:none}}
-
-/* ===== MORANDI CLOUD BACKGROUND ===== */
-
-body {
-  background-color: #f4efe6;
-  background-image:
-    radial-gradient(
-      ellipse at 20% 25%,
-      rgba(223, 227, 211, 0.85),
-      transparent 65%
-    ),
-    radial-gradient(
-      ellipse at 80% 70%,
-      rgba(238, 219, 212, 0.8),
-      transparent 65%
-    ),
-    radial-gradient(
-      ellipse at 50% 50%,
-      rgba(245, 232, 213, 0.7),
-      transparent 70%
-    );
-
-  background-size:
-    260px 230px,
-    320px 280px,
-    380px 340px;
-
-  background-position:
-    0 0,
-    80px 100px,
-    40px 20px;
-
-  background-repeat: repeat;
-}
 </style>
 </head>
 <body>
 <div class="top"><a class="corner-link" href="https://littlebun369.github.io/a-little-corner/">← A Little Corner</a></div>
 <header>
-  <h1 class="page-title">Sound Corner</h1>
-  <h2 class="page-subtitle">聲音小角落</h2>
+  <h1>Sound Corner <span class="zh">聲音小角落</span></h1>
   <p>Press the button. Listen. <span class="zh">撳一下掣，聽一聽。</span></p>
 </header>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset=".5" stop-color="#b9c0c4"/><stop offset="1" stop-color="#8d969b"/></linearGradient>
   <symbol id="spk" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z" fill="#786b5e"/><path d="M15 9q3 3 0 6M17.5 6.5q6 5.500 0 11" fill="none" stroke="#786b5e" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="stp" viewBox="0 0 24 24"><path d="M12 3l2.600 5.600 6.100.700-4.500 4.200 1.200 6L12 16.400 6.600 19.500l1.200-6L3.300 9.300l6.100-.7z" fill="#786b5e"/></symbol>
 </defs></svg>
 
 <main class="list">
@@ -204,7 +188,11 @@ body {
   <section class="row">
     <article class="card flip" id="c4" tabindex="0" aria-label="Meow concert, tap to flip 喵喵演唱會">
       <div class="inner">
-        <div class="face front"><div class="ticket"><b>MEOW CONCERT</b><span class="zh">喵喵演唱會</span><small>Tap to flip · 撳一下翻牌</small></div></div>
+        <div class="face front"><div class="tk">
+          <div class="tk-main"><div><small>★ LIVE IN CONCERT ★</small><b>MIMI MOMO</b><span class="sh zh">咪咪摸摸 喵喵演唱會</span></div>
+            <div class="tk-info"><div><i>VENUE 場地</i>Little Corner Arena <span class="zh">小角落演藝廳</span></div><div><i>DATE · TIME 日期時間</i>SAT 26 DEC 2026 · 8:00 PM <span class="zh">晚上八點</span></div></div></div>
+          <div class="tk-stub"><div><i>ROW</i><b>C</b></div><div><i>SEAT</i><b>7</b></div><div class="tk-bar"></div><small>ADMIT ONE<br>Tap to flip</small></div>
+        </div></div>
         <div class="face back" id="scene">
           <div class="beam l"></div><div class="beam r"></div><div class="spot"></div><div class="stage"></div>
           <svg id="glove" viewBox="-35 -42 70 84" aria-hidden="true">
@@ -218,7 +206,64 @@ body {
     </article>
     <button class="snd" type="button" id="cBtn" data-act="concert" aria-label="Play the concert sound 演唱會聲音"><svg><use href="#spk"/></svg><span id="cTxt">Play</span><span class="zh" id="cZh">播放</span></button>
   </section>
+  <!-- 5 黃昏共舞 -->
+  <section class="row">
+    <article class="card" id="c5" tabindex="0" aria-label="Sunset dance 黃昏共舞">
+      <svg viewBox="0 0 300 190" aria-hidden="true">
+        <defs><linearGradient id="ls" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2d62"/><stop offset=".5" stop-color="#7e5fa8"/><stop offset=".8" stop-color="#e59ab6"/><stop offset="1" stop-color="#f4b27e"/></linearGradient>
+        <radialGradient id="lsun"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient></defs>
+        <rect width="300" height="190" fill="url(#ls)"/><circle cx="150" cy="124" r="74" fill="url(#lsun)"/>
+        <g fill="#fff" opacity=".7"><circle cx="30" cy="40" r="1.2"/><circle cx="82" cy="22" r="1"/><circle cx="214" cy="18" r="1.3"/><circle cx="262" cy="46" r="1"/><circle cx="176" cy="36" r="1"/></g>
+        <text x="14" y="22" font-size="9" letter-spacing="3" fill="#f6d9e8">LOS ANGELES</text>
+        <path d="M0 126Q60 110 110 122T210 118T300 124V170H0Z" fill="#4b3a73"/>
+        <g class="lite" fill="#ffd98a"><circle cx="30" cy="132" r="1.300"/><circle cx="52" cy="138" r="1.100"/><circle cx="74" cy="130" r="1.300"/><circle cx="96" cy="140" r="1"/><circle cx="118" cy="133" r="1.300"/><circle cx="140" cy="141" r="1.100"/><circle cx="162" cy="131" r="1.300"/><circle cx="184" cy="139" r="1"/><circle cx="206" cy="132" r="1.300"/><circle cx="228" cy="140" r="1.100"/><circle cx="250" cy="131" r="1.300"/><circle cx="272" cy="138" r="1"/><circle cx="42" cy="124" r="1"/><circle cx="108" cy="126" r="1.100"/><circle cx="196" cy="125" r="1"/><circle cx="240" cy="126" r="1.100"/></g>
+        <path d="M0 150Q80 134 150 144T300 138V190H0Z" fill="#241c3d"/>
+        <g stroke="#1a1430" fill="none" stroke-linecap="round"><path d="M24 190Q30 132 22 94M276 190Q270 132 278 98" stroke-width="4"/><path d="M22 94Q6 84-4 96M22 94Q8 98 2 112M22 94Q38 84 50 94M22 94Q36 98 42 112M22 94Q22 80 20 74M278 98Q294 88 304 100M278 98Q292 102 298 116M278 98Q262 88 250 98M278 98Q264 102 258 116" stroke-width="3"/></g>
+        <g id="pair" stroke-linecap="round" fill="none">
+          <g stroke="#fffdf8"><path d="M107 128Q92 120 96 106" stroke-width="4"/><path d="M114 135L110 152M122 135L134 144" stroke-width="5"/><path d="M126 112Q140 100 150 86M110 112Q98 104 94 94" stroke-width="5"/></g>
+          <g stroke="#f2c76a"><path d="M193 128Q208 120 204 106" stroke-width="4"/><path d="M186 135L190 152M178 135L166 144" stroke-width="5"/><path d="M174 112Q160 100 150 86M190 112Q202 104 206 94" stroke-width="5"/></g>
+          <ellipse cx="118" cy="120" rx="11" ry="17" fill="#fffdf8" stroke="none"/><circle cx="118" cy="94" r="10" fill="#fffdf8" stroke="none"/><path d="M110 88L111 78L117 85ZM126 88L125 78L119 85Z" fill="#fffdf8" stroke="none"/>
+          <ellipse cx="182" cy="120" rx="11" ry="17" fill="#f2c76a" stroke="none"/><circle cx="182" cy="94" r="10" fill="#f2c76a" stroke="none"/><path d="M174 88L175 78L181 85ZM190 88L189 78L183 85Z" fill="#f2c76a" stroke="none"/>
+          <g fill="#3a3340" stroke="none"><circle cx="115" cy="93" r="1.100"/><circle cx="121" cy="93" r="1.100"/><circle cx="179" cy="93" r="1.100"/><circle cx="185" cy="93" r="1.100"/></g>
+          <circle cx="148.500" cy="86" r="4.500" fill="#fffdf8" stroke="none"/><circle cx="152" cy="86" r="4" fill="#f2c76a" stroke="none"/>
+        </g>
+      </svg>
+      <h2>Sunset dance <span class="zh">黃昏共舞</span></h2>
+    </article>
+    <button class="snd" type="button" data-act="waltz" aria-label="Make the cats dance 跳舞"><svg><use href="#stp"/></svg>Dance<span class="zh">跳舞</span></button>
+  </section>
+
+  <!-- 6 月下太空步 -->
+  <section class="row">
+    <article class="card" id="c6" tabindex="0" aria-label="Moonlight moonwalk 月下太空步">
+      <svg viewBox="0 0 300 190" aria-hidden="true">
+        <defs><linearGradient id="ns" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2030"/><stop offset="1" stop-color="#3a3f5e"/></linearGradient>
+        <radialGradient id="mh"><stop offset="0" stop-color="#fff0f0" stop-opacity=".4"/><stop offset="1" stop-color="#fff0f0" stop-opacity="0"/></radialGradient>
+        <radialGradient id="mg" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fffaf6"/><stop offset=".6" stop-color="#f1d9dc"/><stop offset="1" stop-color="#cfc0d3"/></radialGradient></defs>
+        <rect width="300" height="190" fill="url(#ns)"/>
+        <g fill="#fff" opacity=".7"><circle cx="30" cy="30" r="1.200"/><circle cx="84" cy="56" r="1"/><circle cx="130" cy="20" r="1.300"/><circle cx="170" cy="48" r="1"/><circle cx="48" cy="96" r="1"/></g>
+        <circle cx="236" cy="54" r="62" fill="url(#mh)"/><circle cx="236" cy="54" r="30" fill="url(#mg)"/><g fill="#bfaec6" opacity=".3"><circle cx="228" cy="48" r="5"/><circle cx="244" cy="62" r="7"/></g>
+        <path d="M236 84L160 160H300Z" fill="#fff" opacity=".07"/>
+        <rect y="152" width="300" height="38" fill="#3d3650"/><rect y="152" width="300" height="4" fill="#6b5f7f"/><path d="M0 170H300M0 182H300" stroke="#4d4562" stroke-width="2"/>
+        <g id="mw">
+          <ellipse cx="150" cy="160" rx="24" ry="4" fill="#000" opacity=".3"/>
+          <path d="M138 118Q116 112 122 94" fill="none" stroke="#deded9" stroke-width="5" stroke-linecap="round"/>
+          <g class="lg b"><path d="M147 128L147 154" stroke="#cfcfca" stroke-width="7" stroke-linecap="round"/><ellipse cx="152" cy="156" rx="8" ry="3.500" fill="#cfcfca"/></g>
+          <g class="lg a"><path d="M147 128L147 154" stroke="#deded9" stroke-width="7" stroke-linecap="round"/><ellipse cx="152" cy="156" rx="8" ry="3.500" fill="#deded9"/></g>
+          <ellipse cx="150" cy="110" rx="16" ry="24" fill="#deded9"/>
+          <path class="arm" d="M152 100Q166 108 170 122" fill="none" stroke="#deded9" stroke-width="6" stroke-linecap="round"/>
+          <path d="M143 66L144 52L152 62ZM158 62L164 52L166 68Z" fill="#d0d0cb"/><circle cx="154" cy="78" r="15" fill="#deded9"/>
+          <circle cx="161" cy="76" r="1.800" fill="#302d29"/><ellipse cx="168" cy="82" rx="2.200" ry="1.600" fill="#d99b9b"/>
+          <path d="M148 91l6 3l6-3l-3 7l-3-2l-3 2z" fill="#c99a96"/>
+        </g>
+      </svg>
+      <h2>Moonlight moonwalk <span class="zh">月下太空步</span></h2>
+    </article>
+    <button class="snd" type="button" data-act="moon" aria-label="Make the cat moonwalk 太空步"><svg><use href="#stp"/></svg>Moonwalk<span class="zh">太空步</span></button>
+  </section>
 </main>
+
+<p class="note">Every sound is made on the spot in your browser. No songs are played. The concert is an original little scene.<span class="zh">所有聲音都係喺你部機即時合成，冇播放任何歌曲。演唱會係原創嘅小場景。</span></p>
 
 <script>
 (function () {
@@ -273,7 +318,6 @@ body {
         noise(t + d + 0.07, 0.03, "highpass", 6500, 1, 0.18);
       });
     },
-
     stir: function () {                                   /* 銀匙攪杯：叮叮 + 水聲 */
       var t = ctx.currentTime;
       noise(t, 2.1, "bandpass", 900, 1.2, 0.045, 600, 0.3);
@@ -432,11 +476,12 @@ body {
   }
 
   /* ===== 掣 + 卡本身都撳得 ===== */
-  var ACTS = { cut: doCut, stir: doStir, pour: doPour, concert: doConcert };
+  function dance(id, ms) { var c = $(id); c.classList.add("dancing"); setTimeout(function () { c.classList.remove("dancing"); }, ms); }
+  var ACTS = { cut: doCut, stir: doStir, pour: doPour, concert: doConcert, waltz: function () { dance("c5", 5800); }, moon: function () { dance("c6", 8200); } };
   [].forEach.call(document.querySelectorAll(".snd"), function (b) { b.addEventListener("click", function () { ACTS[b.dataset.act](); }); });
-  $("c1").addEventListener("click", doCut); $("c2").addEventListener("click", doStir); $("c3").addEventListener("click", doPour);
+  $("c5").addEventListener("click", ACTS.waltz); $("c6").addEventListener("click", ACTS.moon); $("c1").addEventListener("click", doCut); $("c2").addEventListener("click", doStir); $("c3").addEventListener("click", doPour);
   c4.addEventListener("click", function () { flip(); if (!c4.classList.contains("on") && concertOn) { stopConcert(); setBtn(false); } });
-  [["c1", doCut], ["c2", doStir], ["c3", doPour], ["c4", function () { c4.click(); }]].forEach(function (p) {
+  [["c5", function () { ACTS.waltz(); }], ["c6", function () { ACTS.moon(); }], ["c1", doCut], ["c2", doStir], ["c3", doPour], ["c4", function () { c4.click(); }]].forEach(function (p) {
     $(p[0]).addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); p[1](); } });
   });
 })();
