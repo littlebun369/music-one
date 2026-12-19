@@ -7,7 +7,28 @@
 <style>
 :root{--cream:#f5f0e7;--brown:#786b5e;--soft:#a19487}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--brown);font-family:Georgia,"Noto Serif TC",serif;line-height:1.6}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse at 10% 18%, #dfe3d3 0 22px, transparent 23px),
+    radial-gradient(ellipse at 15% 17%, #dfe3d3 0 16px, transparent 17px),
+    radial-gradient(ellipse at 88% 35%, #eedbd4 0 20px, transparent 21px),
+    radial-gradient(ellipse at 92% 34%, #eedbd4 0 14px, transparent 15px),
+    var(--cream);
+  background-size:
+    260px 230px,
+    260px 230px,
+    320px 280px,
+    320px 280px,
+    auto;
+  background-repeat:repeat;
+  background-attachment:fixed;
+  color:var(--brown);
+  font-family:Georgia,"Noto Serif TC",serif;
+  line-height:1.6;
+}
+
 .zh{font-family:"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif}
 .top{max-width:600px;margin:0 auto;padding:16px 16px 0}
 .corner-link{display:inline-block;padding:7px 15px;border:1px solid #d8cbbe;border-radius:20px;background:#f4eee5;color:#76695f;font-size:12px;text-decoration:none}
